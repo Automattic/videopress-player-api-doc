@@ -191,6 +191,44 @@ The `toggle_fullscreen` event is fired immediately after the video player switch
     - Type: `boolean`
     - Whether the video is in full-screen mode, or not.
 
+**videopress_share_dialog_change**
+
+Fired when the player's share dialog opens or closes, whatever opened or closed it: the player's own Share button, its end screen, the viewer, or the page it is embedded in ( `videopress_action_open_share_dialog` and `videopress_action_close_share_dialog`, below ). It fires once per change. The same is available through the iframe/js api as `api.status.shareDialog()` and `api.status.onShareDialogChanged()`.
+
+`event.data` props:
+- event
+    - Type: `string`
+    - The name of the event.
+
+- id
+    - Type: `string`
+    - Globally unique identifier of the VideoPress video resource.
+
+- isOpen
+    - Type: `boolean`
+    - Whether the share dialog is open.
+
+**videopress_panel_change**
+
+Fired when one of the player's panels opens or closes over its picture: its settings ( quality, speed, subtitles, caption style ), its chapters, its transcript — whatever opened or closed it: the player's own buttons, its end screen, the viewer's keys. It fires once per change, per panel. A page that lays controls of its own over the player can step aside while a panel is open, as for the share dialog. The same is available through the iframe/js api as `api.status.panels()` and `api.status.onPanelChanged()`.
+
+`event.data` props:
+- event
+    - Type: `string`
+    - The name of the event.
+
+- id
+    - Type: `string`
+    - Globally unique identifier of the VideoPress video resource.
+
+- panel
+    - Type: `string`
+    - The panel: `settings`, `chapters` or `transcript`.
+
+- isOpen
+    - Type: `boolean`
+    - Whether the panel is open.
+
 ### Events The Player Accepts
 
 **videopress_action_play**
@@ -221,3 +259,28 @@ Accepts the following `event.data` props:
     - Type: `float`
     - The time in seconds that the playhead should be moved to
 
+**videopress_action_open_share_dialog**
+
+Opens the player's share dialog: the one its own Share button opens, with the video's link, the place to start at, the embed code and the download when the video allows them. It is for a page that has a Share button of its own and none of the player's, such as a player embedded with `controls=0`. The dialog opens even where the player keeps its own Share button out of sight, and only for a video that can be embedded or downloaded.
+
+While the dialog is open the viewer works in it, so a page that lays something over the player should let the viewer reach the player until `videopress_share_dialog_change` says the dialog is closed. The same is available through the iframe/js api as `api.controls.shareDialog( true )`.
+
+`event.data` props for the response `postMessage` event
+- event
+    - Type: `string`
+    - Value: `videopress_action_open_share_dialog_response`
+- isOpen
+    - Type: `boolean`
+    - Whether the share dialog is open. `false` for a video that can be neither embedded nor downloaded, or before the video's information has loaded.
+
+**videopress_action_close_share_dialog**
+
+Closes the player's share dialog. The same is available through the iframe/js api as `api.controls.shareDialog( false )`.
+
+`event.data` props for the response `postMessage` event
+- event
+    - Type: `string`
+    - Value: `videopress_action_close_share_dialog_response`
+- isOpen
+    - Type: `boolean`
+    - Whether the share dialog is open: `false`.

@@ -205,6 +205,28 @@ Sets chapters track for the current video.
 api.controls.setChapters( [ { start: 0, end: 1, title: 'Chapter' } ] );
 ```
 
+##### shareDialog
+
+Open or close the player's share dialog. It opens only for a video that can be embedded or downloaded
+
+###### Arguments
+
+- **open** (bool) Whether to open the share dialog ( true ) or to close it ( false )
+
+###### Return values
+
+- **isOpen** (bool) Whether the share dialog is open after the call
+
+###### Example
+
+```javascript
+// Opens the share dialog, and says whether it did
+const isOpen = await api.controls.shareDialog( true );
+// Closes it
+api.controls.shareDialog( false );
+
+```
+
 ### customize
 
 #### Functions
@@ -554,6 +576,34 @@ Returns the current border colors
 const borderColors = await player.status.borderColors();
 ```
 
+##### shareDialog
+
+Get whether the player's share dialog is open
+
+###### Return values
+
+- **isOpen** (bool) Whether the share dialog is open
+
+###### Example
+
+```javascript
+const isShareDialogOpen = await api.status.shareDialog();
+```
+
+##### panels
+
+Get the player's panels that are open over its picture
+
+###### Return values
+
+- **panels** (array) The open panels, by name: 'settings', 'chapters', 'transcript'. Empty when none is open.
+
+###### Example
+
+```javascript
+const openPanels = await api.status.panels();
+```
+
 #### Events
 
 ##### fullscreenChanged
@@ -746,5 +796,34 @@ player.status.onPlaybackRateUpdate( ( rate ) => {
 	console.log( 'New playback rate is ' + rate + '.' );
 } );
 
+```
+
+##### shareDialogChanged
+
+Event triggered whenever the player's share dialog opens or closes
+
+###### Return values
+
+- **isOpen** (bool) Whether the share dialog is open
+
+###### Example
+
+```javascript
+api.status.onShareDialogChanged( ( isOpen ) => console.log( 'Share dialog open: ' + isOpen ) )
+```
+
+##### panelChanged
+
+Event triggered whenever one of the player's panels opens or closes
+
+###### Return values
+
+- **panel** (string) The panel: 'settings', 'chapters' or 'transcript'
+- **isOpen** (bool) Whether the panel is open
+
+###### Example
+
+```javascript
+api.status.onPanelChanged( ( panel, isOpen ) => console.log( panel + ( isOpen ? ' opened' : ' closed' ) ) )
 ```
 
